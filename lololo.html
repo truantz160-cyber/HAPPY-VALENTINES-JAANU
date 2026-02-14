@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Baby</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9ec4, #ffcce0);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 40px;
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+input, button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #ff2e74;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    background: rgba(255,255,255,0.2);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 18px;
+    text-align: left;
+}
+
+/* Scroll box for final message */
+.scroll-box {
+    background: rgba(255,255,255,0.2);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 18px;
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-box::-webkit-scrollbar-thumb {
+    background: #ff4d88;
+    border-radius: 10px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: white;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Cat section */
+.cat-section img {
+    width: 120px;
+    margin: 10px;
+}
+
+/* Flower name animation */
+.flower-name {
+    margin-top: 40px;
+    font-size: 40px;
+    letter-spacing: 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.flower-letter {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: bloom 1s forwards;
+}
+
+.flower-letter span {
+    display: inline-block;
+    background: white;
+    color: #ff4d88;
+    border-radius: 50%;
+    padding: 15px 18px;
+    margin: 8px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes bloom {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div class="container" id="lock">
+    <h1>This place is locked 💗</h1>
+    <p>Only the one who owns my heart can enter.</p>
+    <input type="password" id="pass" placeholder="Enter secret code">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN MESSAGE -->
+<div class="container hidden" id="content">
+    <h1>Happy Valentine’s Day, Baby 💖</h1>
+
+     <div class="scroll-box">
+        <p>
+        Baby, I know I’m late, but happy Valentine’s Day.  
+        I just want you to know how much you mean to me. You’re not just my girlfriend, you’re my comfort, my happiness, and the person I think about all the time.
+        </p>
+
+        <p>
+        I love you so much, Jaanu. And you know I love making you mad sometimes, because even when you’re angry, you’re still the cutest person ever. I just sit there thinking, “aww, my baby is mad, how cute.”
+        </p>
+
+        <p>
+        I really wish the distance wasn’t there, because if you were here, I’d hug you tight and give you the fattest kiss. You deserve that and so much more.
+        </p>
+
+        <p>
+        And baby, I’m really really sorry for not talking to you properly these past few days. It’s just exam time, but after exams, I promise I’ll give you all my time, my attention, and all my love just like you deserve.
+        </p>
+
+        <p>
+        Just in case you ever forget, you are really special to me.  
+        No matter how far you are, you’re always on my mind and in my heart.  
+        You make my days softer, my nights calmer, and my life a lot happier just by being in it.
+        </p>
+
+        <p>
+        I don’t need anything fancy or perfect.  
+        As long as I have you, I already feel lucky.
+        </p>
+
+        <p><strong>Happy Valentine’s Day, my baby. I love you.</strong></p>
+    </div>
+
+    <!-- Cat section -->
+    <div class="cat-section">
+        <h2>How we met 🐱💗🐱</h2>
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+        <p>Two little souls who somehow found each other.</p>
+    </div>
+
+    <button onclick="showValentine()">Open one more thing 💌</button>
+</div>
+
+<!-- VALENTINE QUESTION -->
+<div class="container hidden" id="valentine">
+    <h1>Will you be my Valentine? 💗</h1>
+    <button onclick="yesLove()">YES 💖</button>
+    <button onclick="yesLove()">YES FOREVER 💕</button>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div class="container hidden" id="final">
+    <h1>I love you, Baby 💗</h1>
+
+    <div class="scroll-box">
+        <p>
+I love you, Baby.
+
+Out of all the people in this world, somehow our paths crossed, and you became one of the most important parts of my life. Sometimes I still think about how strange and beautiful it is that two people, miles apart, can feel so connected. But that’s what you are to me a connection that feels real, warm, and irreplaceable. 
+
+You didn’t just enter my life, you changed it. You made my days softer, my nights calmer, and my thoughts happier. Even when we’re far away, you’re always on my mind. Sometimes it’s the smallest things that remind me of you a song, a joke, a random thought and suddenly I’m smiling for no reason, just because you exist. 
+
+You’re not just my girlfriend. You’re my comfort, my safe place, my person. When things feel stressful or heavy, just talking to you makes everything feel lighter. And when you’re happy, it somehow makes me happy too. It’s like our hearts are quietly connected, even across the distance.
+
+I know I’m not perfect. I mess up, I get busy, I sometimes don’t say the right things at the right time. But one thing I’m always sure about is this: I choose you. No matter what happens, no matter how far we are, no matter how many small fights or misunderstandings come our way, I still choose you. Every single time.
+
+I wish the distance wasn’t there. I wish I could just show up at your door, hug you tight, and give you the biggest kiss. I wish I could sit next to you, hold your hand, and just exist in the same space as you. But until that day comes, I hope you know that my heart is always with you, no matter how many miles are between us.
+
+Thank you for loving me.
+Thank you for staying with me.
+Thank you for being patient, for being caring, for being you.
+
+You make my life better just by being in it. I don’t need anything fancy or perfect, because as long as I have you, I already feel lucky.
+
+So today, and every day after this, I just want you to remember one thing you are deeply loved. You matter to me more than you realize, and I’m grateful for you in ways I can’t always put into words. 
+
+Happy Valentine’s Day, my Baby, my Jaanu, my favorite person.
+No matter where life takes us, my heart will always belong to you.
+    </div>
+
+    <!-- Flower name animation -->
+    <div class="flower-name">
+        <div class="flower-letter" style="animation-delay: 0s;"><span>🌸 N</span></div>
+        <div class="flower-letter" style="animation-delay: 0.3s;"><span>🌸 I</span></div>
+        <div class="flower-letter" style="animation-delay: 0.6s;"><span>🌸 R</span></div>
+        <div class="flower-letter" style="animation-delay: 0.9s;"><span>🌸 A</span></div>
+        <div class="flower-letter" style="animation-delay: 1.2s;"><span>🌸 A</span></div>
+        <div class="flower-letter" style="animation-delay: 1.5s;"><span>🌸 L</span></div>
+        <div class="flower-letter" style="animation-delay: 1.8s;"><span>🌸 I</span></div>
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    var password = document.getElementById("pass").value;
+    if (password === "HN71225") {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("content").classList.remove("hidden");
+        createHearts();
+    } else {
+        alert("Wrong code… try again 💔");
+    }
+}
+
+function showValentine() {
+    document.getElementById("content").style.display = "none";
+    document.getElementById("valentine").classList.remove("hidden");
+}
+
+function yesLove() {
+    document.getElementById("valentine").style.display = "none";
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
